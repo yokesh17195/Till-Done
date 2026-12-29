@@ -6,7 +6,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,9 +24,10 @@ import androidx.compose.ui.unit.sp
 import com.till.ldone.R
 
 @Composable
-fun WelcomeScreen() {
+fun WelcomeScreen(onGetStarted:()->Unit) {
     Column(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize()
+            .safeDrawingPadding().verticalScroll(rememberScrollState())  ,
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -47,7 +51,7 @@ fun WelcomeScreen() {
             modifier = Modifier.padding(horizontal = 20.dp)
         )
         Spacer(modifier = Modifier.size(15.dp))
-        Button(onClick = {}) {
+        Button(onClick = onGetStarted) {
             Text("Get Started")
         }
     }
@@ -56,6 +60,8 @@ fun WelcomeScreen() {
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun WelcomeScreenPreview() {
-    WelcomeScreen()
+    WelcomeScreen({
+
+    })
 }
 
